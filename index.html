@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>愛的代價，最後就是領悟：當政治與黑天鵝凌駕基本面</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <script defer src="assets/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Fonts */
+      --font-headline: 'Bitter', 'Noto Serif TC', serif;
+      --font-body: 'Source Serif 4', 'Noto Serif TC', serif;
+      --font-label: 'Source Sans 3', 'Noto Sans TC', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Shared semantic tokens */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Borders & rings */
+      --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      text-align: left;
+    }
+
+    h1 {
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.18;
+      margin-bottom: var(--space-md);
+    }
+
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 66ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lede {
+      font-size: 1.2rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin-top: var(--space-md);
+    }
+
+    /* Masthead */
+    .masthead-wrap {
+      padding-top: var(--space-sm);
+    }
+
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .masthead-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .masthead-nav a {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .masthead-nav a:hover,
+    .masthead-nav a.is-current {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .masthead-nav a:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-xl) var(--space-lg);
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+      display: inline-block;
+    }
+
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .byline {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+    }
+
+    /* Hairline columns for Key Figures */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+
+    .columns > * {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+
+    .columns > :first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .fig-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .fig-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    .fig-value.is-claret {
+      color: var(--primary);
+    }
+
+    .fig-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .fig-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-header .section-label {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Editorial layout grids */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .editorial-split-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    /* Pull quotes */
+    .pull-quote {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+      margin-block: var(--space-lg);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .pull-quote cite {
+      display: block;
+      font-family: var(--font-label);
+      font-style: normal;
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Filled panels (rare, form or data box per Broadsheet spec) */
+    .data-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+    }
+
+    .data-panel-dense {
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline);
+      padding: var(--space-lg);
+    }
+
+    /* Interactive 1: Black Swan Timeline Stepper */
+    .timeline-controls {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      margin-bottom: var(--space-lg);
+    }
+
+    .timeline-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      border-left: var(--rule-column);
+      padding: var(--space-md) var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .timeline-btn:first-child {
+      border-left: 0;
+    }
+
+    .timeline-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .timeline-btn.is-active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .timeline-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+      position: relative;
+      z-index: 2;
+    }
+
+    .timeline-step-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .timeline-btn.is-active .timeline-step-num {
+      color: var(--on-primary-container);
+    }
+
+    .timeline-step-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    .timeline-stage-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-xl);
+      padding-block: var(--space-md);
+      border-bottom: var(--rule-column);
+    }
+
+    .stage-meta-list {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .stage-metric-row {
+      border-bottom: var(--rule-column);
+      padding-bottom: var(--space-sm);
+    }
+
+    .stage-metric-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    /* Interactive 2: Dip-Buying Simulator */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .input-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    input[type="number"]:focus-visible,
+    select:focus-visible {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="range"]:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-lg);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      appearance: none;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-secondary.is-selected {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .chart-wrap {
+      position: relative;
+      min-height: 300px;
+      height: 300px;
+      width: 100%;
+      margin-block: var(--space-md);
+    }
+
+    .verdict-banner {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-md);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      margin-top: var(--space-md);
+    }
+
+    .verdict-banner.is-safe {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-top-color: var(--secondary);
+    }
+
+    /* Tables (Broadsheet rule-only, no zebra fills, no vertical lines) */
+    .broadsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin-top: var(--space-md);
+    }
+
+    .broadsheet-table thead th {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-sm) var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: left;
+    }
+
+    .broadsheet-table tbody td {
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-sm);
+      vertical-align: top;
+    }
+
+    .broadsheet-table tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+
+    .broadsheet-table .num {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    .broadsheet-table tr.is-depleted td {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Interactive 3: Self-Awareness Diagnostic */
+    .quiz-item {
+      border-top: var(--rule-column);
+      padding-block: var(--space-md);
+    }
+
+    .quiz-item:last-child {
+      border-bottom: var(--rule-column);
+    }
+
+    .quiz-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      appearance: none;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .quiz-opt.is-picked {
+      background-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    .quiz-opt:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .diagnosis-card {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      background-color: var(--surface-container-low);
+      padding: var(--space-lg);
+    }
+
+    /* Interactive 4: One-Ledger Architecture */
+    .ledger-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .ledger-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-ink);
+    }
+
+    .ledger-layer {
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--rule-column);
+      border-bottom: var(--rule-column);
+    }
+
+    .ledger-layer:nth-child(odd) {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .ledger-layer:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    .layer-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Collapsible secondary details */
+    details.editorial-note {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    details.editorial-note summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    details.editorial-note summary:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    details.editorial-note .note-body {
+      padding-top: var(--space-sm);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer */
+    .broadsheet-footer {
+      border-top: var(--rule-section);
+      padding-block: var(--space-lg) var(--space-2xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .columns > :nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .columns > :nth-child(4) {
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .editorial-split,
+      .editorial-split-wide,
+      .timeline-stage-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-meta-list {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .timeline-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .timeline-btn:nth-child(odd) {
+        border-left: 0;
+      }
+      .timeline-btn {
+        border-bottom: var(--rule-column);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .columns > * {
+        border-left: 0;
+        padding-left: 0;
+        padding-right: 0;
+        border-top: var(--rule-column);
+        padding-block: var(--space-sm);
+      }
+      .columns > :first-child {
+        border-top: 0;
+      }
+      .form-grid,
+      .ledger-grid,
+      .timeline-controls {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-btn {
+        border-left: 0;
+      }
+      .ledger-layer {
+        border-left: 0;
+        padding-left: 0;
+        padding-right: 0;
+        border-bottom: var(--rule-column);
+      }
+      .ledger-layer:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* Keep article content readable and horizontal scrolling local. */
+    :root { --label-size: 0.875rem; }
+    html { font-size: 100%; }
+    body { font-size: var(--body-size); }
+    html, body { overflow-x: visible; }
+    .page-grid { width: 100%; overflow: visible; }
+    h1, h2, h3, h4, p, a, button, label, .section-label, .tag,
+    .fig-label, .fig-value, .timeline-step-num, .layer-tag { overflow-wrap: anywhere; }
+    h1 { line-height: 1.35; text-wrap: pretty; }
+    h2, h3 { line-height: 1.4; }
+    .lede { line-height: 1.8; }
+    .masthead-nav a {
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 0.5rem 0; line-height: 1.5; touch-action: manipulation;
+    }
+    .pull-quote { margin-inline: 0; }
+    .data-panel, .data-panel-dense, .diagnosis-card { padding: clamp(1rem, 2.4vw, 1.5rem); }
+    button { min-width: 44px; min-height: 44px; white-space: normal; touch-action: manipulation; }
+    input[type="range"] { display: block; margin-inline: 0; }
+    .input-row, .field { min-width: 0; }
+    .field-hint { line-height: 1.65; }
+    .field > .selected-choice { margin: 0; }
+    .timeline-step-title { line-height: 1.55; }
+    .timeline-btn { font-size: 1rem; }
+    .chart-scroll, .table-scroll {
+      max-width: 100%; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    }
+    .chart-wrap { height: 340px; min-height: 0; min-width: 520px; margin: 0; }
+    canvas { display: block; max-width: 100%; }
+    .broadsheet-table { min-width: 36rem; }
+    .broadsheet-table th, .broadsheet-table td { min-width: 7rem; }
+    .scroll-hint { margin-block: 0.5rem; color: var(--on-surface-variant); font: 0.875rem/1.65 var(--font-label); }
+    .reveal { opacity: 1; transform: none; }
+    .source-links { margin: 0.75rem 0 0; padding-left: 1.25rem; }
+    .source-links li { margin-bottom: 0.5rem; }
+    .source-links a { color: var(--primary); text-underline-offset: 0.2em; }
+    section, [id] { scroll-margin-top: 1rem; }
+    .skip-link {
+      position: absolute; left: 1rem; top: 0.5rem; z-index: 10;
+      transform: translateY(-200%); padding: 0.75rem 1rem;
+      color: var(--primary); background: var(--background);
+    }
+    .skip-link:focus { transform: none; }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: 1rem; gap: 2rem;
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+        padding-bottom: max(2rem, env(safe-area-inset-bottom));
+      }
+      h1 { font-size: clamp(1.875rem, 6.5vw, 2.25rem); }
+      .masthead { padding-block: 1.5rem; }
+      .masthead-nav, .preset-bar, .ledger-tabs {
+        display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; gap: 0.5rem;
+      }
+      .preset-bar button, .ledger-tabs button { width: 100%; text-align: left; line-height: 1.6; }
+      .masthead-nav a { border-bottom: var(--rule-column); }
+      .editorial-split, .editorial-split-wide, .timeline-stage-box { gap: 1.5rem; }
+      .ledger-layer:nth-last-child(2) { border-bottom: var(--rule-column); }
+      .quiz-options { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media print {
+      .chart-scroll, .table-scroll { overflow: visible; }
+      .chart-wrap, .broadsheet-table { min-width: 0; width: 100%; }
+      .skip-link, .scroll-hint { display: none; }
+    }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#sec-black-swan">跳至主要內容</a>
+  <noscript><p class="scroll-hint">互動功能需開啟 JavaScript，文字內容仍可閱讀。</p></noscript>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead-wrap">
+      <div class="masthead-line">
+        <span>市場觀察與散戶生存報告 · 2026 年 11 月末</span>
+        <nav class="masthead-nav" aria-label="章節導覽">
+          <a href="#sec-black-swan" class="is-current">一、黑天鵝與政治角力</a>
+          <a href="#sec-dip-test">二、逢低銀彈壓力測試</a>
+          <a href="#sec-self-check">三、自我覺察診斷</a>
+          <a href="#sec-one-ledger">四、單一帳本生存法則</a>
+        </nav>
+      </div>
+
+      <div class="masthead">
+        <div class="masthead-meta">
+          <span class="section-label">焦點專論</span>
+          <span class="tag">輝達事件</span>
+          <span class="tag">行為金融</span>
+          <span class="tag">風險控管</span>
+        </div>
+        <h1>愛的代價，最後就是領悟：當政治與黑天鵝凌駕基本面</h1>
+        <p class="lede">
+          2026 年 11 月的台股修正，創下證交所成立 60 年來數一數二的尖銳跌幅。從美國基層對 AI 資料中心的抗爭、川普政治角力，到「AI 央行總裁」黃仁勳閃辭又回歸的戲劇性震盪——當消息面與基本面全數失靈，散戶真正該面對的，是自己帳本與心態的真實承受度。
+        </p>
+        <p class="byline">
+          整理自《理財生活通》2026 年 11 月 26 日節目訪談｜主持人夏韻芬 ×《老周的 Money Talk》周岐原（老周）
+        </p>
+      </div>
+
+      <!-- Key figures row (Broadsheet hairline columns) -->
+      <div class="columns" aria-label="事件關鍵數據摘要">
+        <div>
+          <div class="fig-label">台股單月波段修正</div>
+          <div class="fig-value is-claret">近 30%</div>
+          <div class="fig-note">證交所 60 年歷史中數一數二的尖銳急跌</div>
+        </div>
+        <div>
+          <div class="fig-label">週一戲劇性逆轉</div>
+          <div class="fig-value">+3,000 點</div>
+          <div class="fig-delta">輝達單日暴漲 30%</div>
+          <div class="fig-note">台指期夜盤狂漲，令週五停損者錯愕</div>
+        </div>
+        <div>
+          <div class="fig-label">老周逆勢測試部位</div>
+          <div class="fig-value">1%–2%</div>
+          <div class="fig-delta">相隔 6 年再度出手</div>
+          <div class="fig-note">繼 2020 年 3 月疫情後，首次逆著恐懼買進</div>
+        </div>
+        <div>
+          <div class="fig-label">李宗盛精選輯隱喻</div>
+          <div class="fig-value">首尾兩端</div>
+          <div class="fig-note">第一首《愛的代價》，最後一首正是《領悟》</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: BLACK SWAN & POLITICS -->
+    <section id="sec-black-swan" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">第一部分 · 市場敘事的崩解</span>
+        <h2>沒有人料到，這隻黑天鵝竟以「個人緋聞與閃辭」登場</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            過去兩年多來，市場太好做，投資人彷彿天天都在過年。當大家習慣了「打新喝貴妃」的順風行情，便很難想像真正的危機長什麼模樣。周岐原指出，早在 10 月底美國期中選舉前夕，他就曾對美國各地反彈 AI 資料中心興建的浪潮感到恐懼——在德州等土地遼闊的州，大型雲端巨頭（CSP）不斷蓋資料中心，在基層選民眼中卻不創造就業，只換來水電費大漲、空氣與道路品質惡化。這被視為一種剝削與霸權，進而透過選票反撲，成了某種「終結的開端」（<em>It will be the beginning of the end</em>）。
+          </p>
+          <p>
+            然而，真正引爆 11 月中下旬劇烈拋售的黑天鵝，卻完全超出市場劇本。大家原本防備的是中東戰事、關稅重啟或財報造假，沒料到引信竟是輝達創辦人黃仁勳突如其來的婚外情風波與閃電下台。過去三年多，黃仁勳頻繁現身台灣公眾場合，稱讚台灣供應鏈價值，早已成為台灣投資人強烈的情感投射；一旦神壇動搖，人們瞬間跌入「悲傷五階段」，連理智評估基本面的空間都被恐慌吞噬。
+          </p>
+        </div>
+
+        <div>
+          <blockquote class="pull-quote">
+            「這就像我們小時候看的《九品芝麻官》方唐鏡：『我跳進來了，我又跳出去了，打我啊笨蛋。』可是當他婚姻危機時，失去房子的卻可能是你。」
+            <cite>—— 周岐原、夏韻芬於節目對談</cite>
+          </blockquote>
+          <p>
+            更棘手的是，政治力已然凌駕於單一企業基本面之上。正如夏韻芬所點出的，華許被川普任命時市場原本深信必定降息，結果卻證明眾人皆太淺；如今的市場「不是黃仁勳說的算，是川普說的算」。在總經與政治角力劇變之際，台積電的利多宛如不存在，無差別下殺讓高檔追價與槓桿族瞬間承受毀滅性打擊。
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive 1: Black Swan Timeline -->
+      <div class="data-panel" style="margin-top: var(--space-lg);">
+        <div style="margin-bottom: var(--space-md);">
+          <span class="section-label">互動事件軸 · 點選切換風暴階段</span>
+          <h3>從基層反撲到週一逆轉：兩週驚魂的五個心理切面</h3>
+        </div>
+
+        <div class="timeline-controls" role="tablist" aria-label="輝達事件與市場心理五階段">
+          <button type="button" class="timeline-btn is-active" onclick="selectStage(0)" id="stage-btn-0" role="tab" aria-selected="true">
+            <span class="timeline-step-num">階段 01 · 期中選舉前</span>
+            <span class="timeline-step-title">基層反抗資料中心霸權</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectStage(1)" id="stage-btn-1" role="tab" aria-selected="false">
+            <span class="timeline-step-num">階段 02 · 黑天鵝突襲</span>
+            <span class="timeline-step-title">緋聞閃辭引爆悲傷五階段</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectStage(2)" id="stage-btn-2" role="tab" aria-selected="false">
+            <span class="timeline-step-num">階段 03 · 全面拋售潮</span>
+            <span class="timeline-step-title">好股遇壞事與槓桿斷頭</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectStage(3)" id="stage-btn-3" role="tab" aria-selected="false">
+            <span class="timeline-step-num">階段 04 · 黑色星期五</span>
+            <span class="timeline-step-title">阿呆谷停損與 1% 逆勢單</span>
+          </button>
+          <button type="button" class="timeline-btn" onclick="selectStage(4)" id="stage-btn-4" role="tab" aria-selected="false">
+            <span class="timeline-step-num">階段 05 · 週一晚間</span>
+            <span class="timeline-step-title">愛馬仕皮鞋回歸與餘震</span>
+          </button>
+        </div>
+
+        <div id="timeline-stage-view" class="timeline-stage-box" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DIP BUYING STRESS TEST -->
+    <section id="sec-dip-test" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">第二部分 · 逢低買進的幻覺</span>
+        <h2>孫文雄社長的警語：多數人喊「每跌 10% 買一次」，買兩次就沒錢了</h2>
+      </div>
+
+      <div class="editorial-split-wide">
+        <div class="prose-col">
+          <p>
+            跌深之後，市場最常出現的提問是：「已經跌快三成了，現在可以彎腰撿鑽石、搶反彈了嗎？」周岐原對此直言不諱：如果你現在還得思考「什麼是便宜」、「破四萬算不算便宜」，代表你在進場前毫無準備，只是在跌勢汪洋裡隨波逐流的一條船。
+          </p>
+          <p>
+            許多散戶喜歡自稱「左側交易人」，信奉逢低分批買進。然而，老周最敬重的孫文雄社長曾總結多年觀察：口頭說每跌 10% 買進一次的人，絕大多數買到第二次就已經沒錢了。這殘酷地暴露了兩件事——第一，你對行情能恐慌到什麼程度、人心能「風聲鶴唳、草木皆兵」到什麼地步，根本毫無概念；第二，你的現金流與本業銀彈遠遠不夠厚實。
+          </p>
+          <p>
+            更耐人尋味的是自我誠實的檢驗：如果你真是左側交易者，過去三四年台股斜率越走越陡峭的時候，你理應敬而遠之，不該參與高檔追逐；反而是這兩週大跌 2,000 到 3,000 點的時刻，才是檢驗你究竟是「山頂上玩的人」，還是「真正逢低買進的人」的試金石。
+          </p>
+
+          <blockquote class="pull-quote">
+            「山頂上玩，有誰能贏？底部進場，不贏也難。現在笑不出來的人，多半都是在山頂上玩的人。」
+            <cite>—— 周岐原引述三十年前股市節目老話</cite>
+          </blockquote>
+        </div>
+
+        <!-- Interactive 2: Dip-Buying Ammo Stress Test -->
+        <div class="data-panel-dense">
+          <div style="margin-bottom: var(--space-md);">
+            <span class="section-label">互動壓力測試 · 銀彈耗盡模擬器</span>
+            <h3>測試你的買盤能撐過幾次「-10% 急跌」</h3>
+            <p class="field-hint">
+              調整初始高檔水位與加碼紀律，觀察當市場如 2026 年 11 月出現近 30% 修正時，你在哪一關會徹底沒錢。
+            </p>
+          </div>
+
+          <div class="preset-bar">
+            <span class="fig-label" style="margin: 0;">載入情境：</span>
+            <button type="button" class="btn-secondary is-selected" id="preset-typical" onclick="applyDipPreset('typical')">多數散戶（買兩次就乾）</button>
+            <button type="button" class="btn-secondary" id="preset-fomo" onclick="applyDipPreset('fomo')">山頂滿倉槓桿族</button>
+            <button type="button" class="btn-secondary" id="preset-disciplined" onclick="applyDipPreset('disciplined')">氣長左側紀律配置</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="num-capital">總可動用投資資金（萬元）</label>
+              <input type="number" id="num-capital" inputmode="decimal" onblur="commitDipNumbers()" onchange="commitDipNumbers()" min="10" max="5000" step="10" value="100" oninput="syncCapitalNumber(this.value)">
+            </div>
+
+            <div class="field">
+              <label for="sel-step-pct">每次加碼佔總資金比例</label>
+              <select aria-describedby="step-choice" id="sel-step-pct" onchange="onDipSelectChange()">
+                <option value="20" selected>激進攤平（每次投入 20% 總資金）</option>
+                <option value="25">重押抄底（每次投入 25% 總資金）</option>
+                <option value="12.5">四段緩衝（每次投入 12.5% 總資金）</option>
+                <option value="10">極慢左側（每次投入 10% 總資金）</option>
+              </select><p id="step-choice" class="field-hint selected-choice"></p>
+            </div>
+
+            <div class="field">
+              <label for="slider-init-alloc">起跌前已投入持股水位（<span id="lbl-init-alloc">60%</span>）</label>
+              <input type="range" id="slider-init-alloc" min="0" max="100" step="any" value="60" oninput="syncInitFromSlider(this.value)">
+            </div>
+
+            <div class="field">
+              <label for="num-init-alloc">手動輸入初始持股（%）</label>
+              <input type="number" id="num-init-alloc" inputmode="decimal" onblur="commitDipNumbers()" onchange="commitDipNumbers()" min="0" max="100" step="any" value="60" oninput="syncInitFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: var(--space-md);">
+            <label for="sel-leverage">是否搭配槓桿（如信貸、質押或正二重押）</label>
+            <select aria-describedby="leverage-choice" id="sel-leverage" onchange="onDipSelectChange()">
+              <option value="1" selected>純現股（1.0x，無借款壓力）</option>
+              <option value="1.5">適度融資／信貸（1.5x 波動放大）</option>
+              <option value="2">正二／高槓桿（2.0x 跌幅加倍耗損）</option>
+            </select><p id="leverage-choice" class="field-hint selected-choice"></p>
+          </div>
+
+          <p class="scroll-hint">圖表可左右滑動，完整數值列於下方明細表。</p>
+          <div class="chart-scroll" role="region" tabindex="0" aria-label="銀彈壓力測試圖表，可左右滑動"><div class="chart-wrap">
+            <canvas role="img" id="dipChart" aria-label="逢低加碼剩餘現金與帳面損益圖"></canvas>
+          </div></div>
+
+          <div id="dip-verdict" class="verdict-banner" aria-live="polite"></div>
+
+          <p class="scroll-hint">明細表可左右滑動。</p><div class="table-scroll" role="region" tabindex="0" aria-label="各跌幅階段明細，可左右滑動"><table class="broadsheet-table" aria-label="各跌幅階段銀彈與損益明細">
+            <thead>
+              <tr>
+                <th>市場跌幅階段</th>
+                <th class="num">本輪加碼</th>
+                <th class="num">剩餘現金</th>
+                <th class="num">預估帳面淨值</th>
+              </tr>
+            </thead>
+            <tbody id="dip-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SELF-AWARENESS DIAGNOSTIC -->
+    <section id="sec-self-check" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">第三部分 · 投資是與自己的戰爭</span>
+        <h2>抽離出來看自己：你是不了解自己，還是選錯了戰場？</h2>
+      </div>
+
+      <div class="editorial-split">
+        <div>
+          <p>
+            面對同樣的暴跌，為什麼有人閉上眼睛照樣吃飯睡覺，有人卻痛不欲生、甚至在網路上怒罵節目主持人「我賠這麼多錢，你有什麼好笑的」？周岐原提出了一個關鍵詞：<strong>抽離</strong>。你能否像「靈魂出竅」一般客觀回顧自己的每一次決策——不是去怪罪黃仁勳、川普或財經名嘴，而是承認問題與答案永遠都在自己身上。
+          </p>
+          <p>
+            這就好比你當然可以不接受啦啦隊女神嫁人，但她還是會嫁人；你當然可以不接受股價下跌，但股價就是會跌。如果你這兩週「食不下嚥、夜不成眠」、上班氣若游絲，甚至因為沒賺到原本規劃去日本橋的旅費，變成只能去淡水看淡江大橋而充滿怨懟，那就證明一件事：<strong>你現在的投資方式或標的，並不適合你。</strong>
+          </p>
+
+          <div class="data-panel" style="margin-top: var(--space-lg);">
+            <span class="section-label">誠實檢核 · 5 題自我定位</span>
+            <h3>檢驗你在這場黑天鵝風暴中的真實位置</h3>
+
+            <div class="quiz-item">
+              <div class="quiz-q">1. 你目前投入股市的資金來源為何？</div>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-q="0" data-score="3" onclick="pickQuiz(0, 3, this)">純粹不急用的閒錢，就算套牢三年也不影響生活</button>
+                <button type="button" class="quiz-opt" data-q="0" data-score="1" onclick="pickQuiz(0, 1, this)">混雜了部分預備金或買房／未來大額支出的資金</button>
+                <button type="button" class="quiz-opt" data-q="0" data-score="0" onclick="pickQuiz(0, 0, this)">動用了房貸資金、信貸、質押或高槓桿正二</button>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <div class="quiz-q">2. 過去兩週大跌近三成時，你的身心作息狀態是？</div>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-q="1" data-score="3" onclick="pickQuiz(1, 3, this)">照常工作吃飯，甚至因為少看盤而維持平靜</button>
+                <button type="button" class="quiz-opt" data-q="1" data-score="1" onclick="pickQuiz(1, 1, this)">心情緊繃、反覆刷外電新聞，但仍咬牙撐住</button>
+                <button type="button" class="quiz-opt" data-q="1" data-score="0" onclick="pickQuiz(1, 0, this)">夜不成眠、氣若游絲，看到別人笑就覺得被刺傷</button>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <div class="quiz-q">3. 回顧買進理由，你當初為什麼持有這些標的？</div>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-q="2" data-score="3" onclick="pickQuiz(2, 3, this)">指數化長期配置，領悟「黃仁勳去留不改本質」</button>
+                <button type="button" class="quiz-opt" data-q="2" data-score="1" onclick="pickQuiz(2, 1, this)">看好半導體基本面，卻沒想過政治與人設風險</button>
+                <button type="button" class="quiz-opt" data-q="2" data-score="0" onclick="pickQuiz(2, 0, this)">因為大家都說「這次不一樣」或聽明牌搶短</button>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <div class="quiz-q">4. 上週五極度恐慌時，你的實際動作為何？</div>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-q="3" data-score="3" onclick="pickQuiz(3, 3, this)">嚴守配置不亂動，或只用 1%–2% 現金逆勢測試自己</button>
+                <button type="button" class="quiz-opt" data-q="3" data-score="1" onclick="pickQuiz(3, 1, this)">想接刀卻怕還有更低，只能看著盤面乾著急</button>
+                <button type="button" class="quiz-opt" data-q="3" data-score="0" onclick="pickQuiz(3, 0, this)">受不了帳面虧損而停損砍在阿呆谷（或違約交割）</button>
+              </div>
+            </div>
+
+            <div class="quiz-item">
+              <div class="quiz-q">5. 你如何看待「投資」在人生中的角色？</div>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-q="4" data-score="3" onclick="pickQuiz(4, 3, this)">只是獲取市場報酬的手段，我還有強勁本業可專注</button>
+                <button type="button" class="quiz-opt" data-q="4" data-score="1" onclick="pickQuiz(4, 1, this)">希望能加速累積資產，但漸漸被盤面綁架時間</button>
+                <button type="button" class="quiz-opt" data-q="4" data-score="0" onclick="pickQuiz(4, 0, this)">嫌指數賺太慢，想靠這波翻身或達成全職交易</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="diagnosis-card" id="diagnosis-result" aria-live="polite">
+            <span class="section-label">診斷結果 · 即時更新</span>
+            <h3 style="margin-top: var(--space-xs);">請在左側完成五項自我檢核</h3>
+            <p>
+              作答後，這裡將比對節目中周岐原與夏韻芬提出的投資人心態光譜，給出對應的部位調整與生存建議。
+            </p>
+            <p class="fig-note">
+              提示：點選最貼近你過去兩週真實反應的選項——這是一場只屬於你自己的誠實對話。
+            </p>
+          </div>
+
+          <details class="editorial-note">
+            <summary>延伸閱讀：為什麼「佛系指數派」的老周也會在週五買進 1%–2%？</summary>
+            <div class="note-body">
+              <p>
+                夏韻芬在節目中笑問：「你平常出書都教大家泡茶點香、佛系等指數報酬，怎麼這次自己也進場買？」周岐原坦承，他這次買的比重極少（僅 1%–2%），並非想賭反彈暴賺，而是為了刻意對抗人類大腦的「肌肉記憶」。順勢上漲 1,000 點時掛買單毫無難度，唯有在市場極端恐懼、身體直覺都在抗拒的星期五下單，才能重新校準自己對逆勢決策的承受度。他上一次這麼做，已是六年前的 2020 年 3 月。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ONE LEDGER SURVIVAL FRAMEWORK -->
+    <section id="sec-one-ledger" class="section-open reveal">
+      <div class="section-header">
+        <span class="section-label">第四部分 · 散戶的真實護城河</span>
+        <h2>你沒有兩本帳本：先封頂極端風險，才有資格談「比氣長」</h2>
+      </div>
+
+      <div class="prose-col" style="margin-bottom: var(--space-lg);">
+        <p>
+          面對市場的莫測，許多人急著尋找下一支飆股或研究總經陰謀論。但周岐原提醒了一個常被忽略的財務真相：<strong>我們每個人的人生都只有「一本帳本」，絕對沒有第二本。</strong> 股票帳面上的盈虧，與日常房貸、家人健康、突發醫療開銷全部綁在一起。當市場出現黑天鵝時，若生活中剛好發生「福無雙至，禍不單行」的意外（例如在浴室滑倒導致骨盆裂開），沒有防禦機制的人就會被迫在最低點變現股票。
+        </p>
+      </div>
+
+      <!-- Interactive 4: One-Ledger Framework Comparison -->
+      <div class="data-panel">
+        <div class="ledger-tabs" role="tablist" aria-label="比較兩種財務帳本結構">
+          <button type="button" class="btn-primary" id="ledger-tab-resilient" onclick="switchLedger('resilient')" role="tab" aria-selected="true">抗黑天鵝單一帳本（生存架構）</button>
+          <button type="button" class="btn-secondary" id="ledger-tab-fragile" onclick="switchLedger('fragile')" role="tab" aria-selected="false">脆弱型高風險帳本（常見踩雷）</button>
+        </div>
+
+        <div id="ledger-display" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="editorial-split" style="margin-top: var(--space-xl);">
+        <div>
+          <h3>不是得到，就是學到：賠錢才是最珍貴的學費</h3>
+          <p>
+            這場風暴裡，有高三生玩美股賠到無法承受，也有剛工作沒幾年的年輕人對姑姑喊出「我破產了」。夏韻芬與周岐原在節目最後共同指出一個殘酷卻溫暖的事實：<strong>人這輩子所有最珍貴的投資經驗，全部都是在賠錢的時候學到的，不是在賺錢的時候。</strong> 賺錢時，人容易誤以為自己是天選之人；唯有在跌勢與虧損中痛過，才會記住風險究竟長什麼模樣，這份經驗將會受用一生。
+          </p>
+        </div>
+
+        <div>
+          <h3>跳脫三界：財富是手段，而不是目的</h3>
+          <p>
+            正如游庭皓常說的男人不可能三角——「有錢、帥、專情」難以兼得；而投資市場的不可能三角，則在於你既想追求低時間成本的安穩生活，又想透過重壓或槓桿猜中每一次政商黑天鵝。對周岐原而言，投資只是取得市場平均報酬的「手段」，而非耗盡心神追逐的「目的」。當你守住單一帳本的四層底線，就算不去盯盤、做到某種「無欲無求、跳脫三界」的境界，你依然能與市場比氣長，開心地把日子過下去。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="broadsheet-footer">
+      <div>
+        <strong>資料來源與背景說明：</strong>本文架構、數據案例與市場觀點均整理自中廣流行網 i like radio《理財生活通》2026 年 11 月 26 日節目〈基本面不再是護身符 輝達事件看散戶生存法則〉，由主持人夏韻芬專訪《老周的 Money Talk》主持人周岐原（老周）。文中銀彈壓力測試與自我檢核僅供教學與風險情境推演，非投資買賣建議。
+      </div>
+      <div>
+
+        <details class="editorial-note"><summary>事件參考來源與閱讀範圍</summary>
+          <div class="note-body"><p>原文保留節目整理當時的觀點與市場敘述。下列連結補充人事變動及事件報導，並非對全文數據與因果推論的背書。</p>
+          <ul class="source-links">
+            <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition?_bhlid=a2561bca696a25099a7771ca03a43494df08db06" target="_blank" rel="noopener noreferrer">NVIDIA 官方，2026 年 11 月 12 日人事公告</a></li>
+            <li><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/" target="_blank" rel="noopener noreferrer">NVIDIA 官方，2026 年 11 月 23 日復職公告</a></li>
+            <li><a href="https://www.cna.com.tw/news/ahel/202611100301.aspx" target="_blank" rel="noopener noreferrer">中央社，2026 年 11 月 10 日事件報導</a></li>
+          </ul></div>
+        </details>
+        <span>製作時間基準：2026 年 12 月</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // ---- 1. Black Swan 5-Stage Interactive Timeline ----
+    const STAGES = [
+      {
+        num: `階段 01 · 期中選舉前（10 月底）`,
+        title: `從美國地方水電費暴漲，看見「終結的開端」`,
+        body: `早在風暴前一個月，美國各州（尤其是德州等土地廣大地區）已湧現對大型雲端服務商（CSP）狂建 AI 資料中心的反彈浪潮。基層民眾發現資料中心不創造就業，反倒推升水電價格、惡化空氣與道路品質，遂視其為「剝削與霸權」，透過期中選舉投下報復性的一票。`,
+        quote: `「我早在一個月前就公開提醒，美國各地反對興建資料中心、政界開始抵制這件事我很害怕——It will be the beginning of the end（某種大規模終結的開端）。」`,
+        metrics: [
+          { label: `核心引信`, val: `美國基層選民反彈資料中心耗水耗電` },
+          { label: `政經脈絡`, val: `華許任命破除「必降息」迷思，政治角力抬頭` },
+          { label: `市場盲點`, val: `多頭氣盛，投資人沉溺於過去兩年「天天過年」` }
+        ]
+      },
+      {
+        num: `階段 02 · 黑天鵝突襲`,
+        title: `沒想到黑天鵝不是戰爭或關稅，而是個人緋聞與閃辭`,
+        body: `過去三年多，黃仁勳頻繁訪台並肯定台灣供應鏈的價值，使他成為台灣投資人情感投射的對象。當他突如其來宣布婚外情風波並閃電下台，投資人與財經媒體瞬間傻眼——大家防了伊朗戰事、關稅戰與財報造假，卻沒防到「個人去留」成了系統性風險。`,
+        quote: `「理論上不是應該你的婚姻危機讓你失去房子嗎？但他的婚姻危機卻讓你失去了房子。」`,
+        metrics: [
+          { label: `心理反應`, val: `進入「悲傷五階段」：無法接受、假裝沒這件事` },
+          { label: `市場焦慮`, val: `外電與新聞圈大亂，散戶急問總部與尾牙還辦嗎` },
+          { label: `核心迷思`, val: `將企業創辦人人設與供應鏈基本面過度綁定` }
+        ]
+      },
+      {
+        num: `階段 03 · 全面拋售潮`,
+        title: `證交所 60 年來數一數二的尖銳修正，好股一樣遇壞事`,
+        body: `恐慌迅速蔓延成無差別殺盤。台股技術面修正幅度逼近三成，速度又急又快，即使台積電與半導體基本面看似穩健，在外資與法人的龐大賣壓面前，利多宛如不存在。ETF 出現激烈下殺與溢價波動，連「反一」都傳出違約交割，顯示市場槓桿與賭性已到極限。`,
+        quote: `「在總經或大環境因素顯著改變的時候，選股是沒有意義的。這就叫做好股遇壞事。」`,
+        metrics: [
+          { label: `波段跌幅`, val: `技術面修正近 30%（60 年罕見尖銳度）` },
+          { label: `異常訊號`, val: `槓桿 ETF、四代同堂借款與反一違約交割並現` },
+          { label: `世代衝擊`, val: `高三生美股慘賠、年輕上班族對家人喊破產` }
+        ]
+      },
+      {
+        num: `階段 04 · 黑色星期五`,
+        title: `Threads 脆友停損慘賠 120 萬，老周逆著肌肉記憶買進 1%`,
+        body: `上週五是全場最恐慌的一天。一位網友在 Threads 留下心碎留言，表示自己停損砍單賠了 120 萬元，此後便沉默不再發文。然而，也是在這個人人「悲弓蛇影」的週五，平常主張佛系指數投資的周岐原，頂住內心恐懼，自 2020 年 3 月疫情後首度逆勢買進 1%–2% 測試自己。`,
+        quote: `「順勢漲 1,000 點誰不會買？困難的是你在上週五極度恐怖的時候，能不能逆著情緒下那張單。」`,
+        metrics: [
+          { label: `極端案例`, val: `週五砍在阿呆谷（單日停損 120 萬台幣）` },
+          { label: `自我試煉`, val: `老周動用 1%–2% 部位對抗恐慌肌肉記憶` },
+          { label: `檢驗標準`, val: `看穿誰是「真左側交易」，誰只是「山頂追高」` }
+        ]
+      },
+      {
+        num: `階段 05 · 週一晚間逆轉`,
+        title: `穿著愛馬仕皮鞋揮手回歸，狂漲 3,000 點後的冷靜提醒`,
+        body: `週一晚間新聞畫面震撼市場：黃仁勳現身公司一樓，穿著愛馬仕皮鞋向眾人揮手復職。美股隨即狂飆、輝達大漲 30%、台指期夜盤暴漲 3,000 點，連「黃不會下台」的蘇律師雞排賭局都再度掀起話題。但老周冷靜提醒：就算沒砍單，今年進場者帳面仍可能虧損，且國會聽證會與川普政治角力才剛要進入深水區。`,
+        quote: `「這件事情遠遠沒有結束，也許這只是第一階段——以後不是黃仁勳說的算，是川普說的算。」`,
+        metrics: [
+          { label: `短線反彈`, val: `輝達 +30%｜台指期夜盤 +3,000 點` },
+          { label: `未解變數`, val: `下週國會聽證會、美國國安與川普政策角力` },
+          { label: `心理餘震`, val: `市場嘲諷「不是黃仁勳，是投資人需要心理治療」` }
+        ]
+      }
+    ];
+
+    function selectStage(idx) {
+      const stage = STAGES[idx];
+      if (!stage) return;
+
+      for (let i = 0; i < STAGES.length; i++) {
+        const btn = document.getElementById('stage-btn-' + i);
+        if (btn) {
+          btn.classList.toggle('is-active', i === idx);
+          btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        }
+      }
+
+      const view = document.getElementById('timeline-stage-view');
+      if (!view) return;
+
+      const metricsHtml = stage.metrics.map(function (m) {
+        return `
+          <div class="stage-metric-row">
+            <div class="fig-label">${m.label}</div>
+            <div style="font-weight: 600; color: var(--on-surface);">${m.val}</div>
+          </div>
+        `;
+      }).join('');
+
+      view.innerHTML = `
+        <div>
+          <span class="section-label">${stage.num}</span>
+          <h3 style="margin-top: var(--space-xs); margin-bottom: var(--space-sm);">${stage.title}</h3>
+          <p>${stage.body}</p>
+          <blockquote class="pull-quote" style="margin-bottom: 0; font-size: 1.05rem;">
+            ${stage.quote}
+          </blockquote>
+        </div>
+        <div class="stage-meta-list">
+          ${metricsHtml}
+        </div>
+      `;
+    }
+
+    // ---- 2. Dip-Buying Ammo Stress Test ----
+    let dipChartInstance = null;
+
+    function applyDipPreset(mode) {
+      const capEl = document.getElementById('num-capital');
+      const stepEl = document.getElementById('sel-step-pct');
+      const sliderEl = document.getElementById('slider-init-alloc');
+      const numInitEl = document.getElementById('num-init-alloc');
+      const lblInitEl = document.getElementById('lbl-init-alloc');
+      const levEl = document.getElementById('sel-leverage');
+
+      const btns = ['preset-typical', 'preset-fomo', 'preset-disciplined'];
+      btns.forEach(function (id) {
+        const b = document.getElementById(id);
+        if (b) b.classList.toggle('is-selected', id === 'preset-' + mode);
+      });
+
+      if (!capEl || !stepEl || !sliderEl || !numInitEl || !lblInitEl || !levEl) return;
+
+      if (mode === 'typical') {
+        capEl.value = 100;
+        sliderEl.value = 60;
+        numInitEl.value = 60;
+        lblInitEl.textContent = '60%';
+        stepEl.value = '20';
+        levEl.value = '1';
+      } else if (mode === 'fomo') {
+        capEl.value = 100;
+        sliderEl.value = 85;
+        numInitEl.value = 85;
+        lblInitEl.textContent = '85%';
+        stepEl.value = '25';
+        levEl.value = '2';
+      } else if (mode === 'disciplined') {
+        capEl.value = 100;
+        sliderEl.value = 40;
+        numInitEl.value = 40;
+        lblInitEl.textContent = '40%';
+        stepEl.value = '12.5';
+        levEl.value = '1';
+      }
+
+      updateDipSimulation();
+    }
+
+    function clearDipPresetSelection() {
+      const btns = ['preset-typical', 'preset-fomo', 'preset-disciplined'];
+      btns.forEach(function (id) {
+        const b = document.getElementById(id);
+        if (b) b.classList.remove('is-selected');
+      });
+    }
+
+    function onDipSelectChange() {
+      clearDipPresetSelection();
+      updateDipSimulation();
+    }
+
+    function syncCapitalNumber(val) {
+      clearDipPresetSelection();
+      updateDipSimulation();
+    }
+
+    function syncInitFromSlider(val) {
+      clearDipPresetSelection();
+      const numEl = document.getElementById('num-init-alloc');
+      const lblEl = document.getElementById('lbl-init-alloc');
+      if (numEl) numEl.value = val;
+      if (lblEl) lblEl.textContent = val + '%';
+      updateDipSimulation();
+    }
+
+    function boundedDipValue(value, min, max, fallback) {
+      if (value === '' || !Number.isFinite(Number(value))) return fallback;
+      return Math.max(min, Math.min(max, Number(value)));
+    }
+
+    function syncInitFromNumber(val) {
+      if (val === '' || !Number.isFinite(Number(val))) return;
+      clearDipPresetSelection();
+      const clamped = boundedDipValue(val, 0, 100, 0);
+      document.getElementById('slider-init-alloc').value = clamped;
+      document.getElementById('lbl-init-alloc').textContent = clamped + '%';
+      updateDipSimulation();
+    }
+
+    function commitDipNumbers() {
+      const capital = document.getElementById('num-capital');
+      const initial = document.getElementById('num-init-alloc');
+      capital.value = boundedDipValue(capital.value, 10, 5000, 100);
+      initial.value = boundedDipValue(initial.value, 0, 100, 0);
+      document.getElementById('slider-init-alloc').value = initial.value;
+      document.getElementById('lbl-init-alloc').textContent = initial.value + '%';
+      updateDipSimulation();
+    }
+
+    function syncDipControls() {
+      [['sel-step-pct', 'step-choice'], ['sel-leverage', 'leverage-choice']].forEach(function (pair) {
+        const select = document.getElementById(pair[0]);
+        document.getElementById(pair[1]).textContent = select.options[select.selectedIndex].textContent;
+      });
+      const selected = document.querySelector('.preset-bar button.is-selected');
+      document.querySelectorAll('.preset-bar button').forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button === selected));
+      });
+    }
+
+    function updateDipSimulation() {
+      syncDipControls();
+      const capEl = document.getElementById('num-capital');
+      const stepEl = document.getElementById('sel-step-pct');
+      const initEl = document.getElementById('num-init-alloc');
+      const levEl = document.getElementById('sel-leverage');
+      const tableBody = document.getElementById('dip-table-body');
+      const verdictEl = document.getElementById('dip-verdict');
+
+      if (!capEl || !stepEl || !initEl || !levEl || !tableBody || !verdictEl) return;
+
+      const capital = boundedDipValue(capEl.value, 10, 5000, 100);
+      const initPct = boundedDipValue(initEl.value, 0, 100, 0) / 100;
+      const stepPct = (parseFloat(stepEl.value) || 20) / 100;
+      const leverage = parseFloat(levEl.value) || 1;
+
+      const drops = [0, 0.10, 0.20, 0.30, 0.40];
+      const stageNames = [
+        `高檔起點（0%）`,
+        `第 1 次急跌（-10%）`,
+        `第 2 次急跌（-20%）`,
+        `近三成修正（-30%）`,
+        `極端恐慌（-40%）`
+      ];
+
+      let cash = capital * (1 - initPct);
+      let units = (capital * initPct) / 1.0; // price starts at 1.0
+      let depletedStage = -1;
+      let prevPrice = 1.0;
+
+      const rows = [];
+      const chartCash = [];
+      const chartPortfolio = [];
+
+      for (let i = 0; i < drops.length; i++) {
+        const rawDrop = drops[i];
+        // Effective price factor incorporating leverage drag on equity portion
+        const effDrop = Math.min(0.95, rawDrop * leverage);
+        const price = Math.max(0.05, 1 - effDrop);
+
+        // Re-value existing units on drop from prevPrice to price
+        let buyAmount = 0;
+        let isDepletedNow = false;
+
+        if (i > 0) {
+          const targetBuy = capital * stepPct;
+          if (cash <= 0.01) {
+            buyAmount = 0;
+            isDepletedNow = true;
+            if (depletedStage === -1) depletedStage = i;
+          } else if (cash < targetBuy) {
+            buyAmount = cash;
+            units += buyAmount / price;
+            cash = 0;
+            isDepletedNow = true;
+            if (depletedStage === -1) depletedStage = i;
+          } else {
+            buyAmount = targetBuy;
+            units += buyAmount / price;
+            cash = Math.max(0, cash - buyAmount);
+            if (cash <= 0.01) {
+              isDepletedNow = true;
+              if (depletedStage === -1) depletedStage = i;
+            }
+          }
+        } else if (cash <= 0.01) {
+          if (depletedStage === -1) depletedStage = 0;
+        }
+
+        const stockValue = units * price;
+        const totalEquity = cash + stockValue;
+        prevPrice = price;
+
+        chartCash.push(Number(cash.toFixed(1)));
+        chartPortfolio.push(Number(totalEquity.toFixed(1)));
+
+        rows.push({
+          label: stageNames[i],
+          buyAmount: buyAmount,
+          cash: cash,
+          totalEquity: totalEquity,
+          depleted: isDepletedNow || (i === 0 && cash <= 0.01)
+        });
+      }
+
+      tableBody.innerHTML = rows.map(function (r) {
+        return `
+          <tr class="${r.depleted ? 'is-depleted' : ''}">
+            <td>${r.label}</td>
+            <td class="num">${r.buyAmount > 0 ? r.buyAmount.toFixed(1) + ' 萬' : '—'}</td>
+            <td class="num">${r.cash.toFixed(1)} 萬</td>
+            <td class="num">${r.totalEquity.toFixed(1)} 萬</td>
+          </tr>
+        `;
+      }).join('');
+
+      if (depletedStage === 0) {
+        verdictEl.className = 'verdict-banner';
+        verdictEl.innerHTML = `<strong>診斷：尚未起跌即已滿倉。</strong> 你的初始水位為 100%，遇到類似 2026 年 11 月的突發修正時完全沒有保留緩衝現金，極易在週五恐慌時被迫砍在阿呆谷。`;
+      } else if (depletedStage === 1 || depletedStage === 2) {
+        verdictEl.className = 'verdict-banner';
+        verdictEl.innerHTML = `<strong>驗證孫文雄社長預言：你在第 ${depletedStage} 次下跌（-${depletedStage * 10}%）就彈盡援絕。</strong> 接下來市場進入「近三成修正」真正更便宜的位置時，你已沒有現金能出手，只能承受帳面重挫。`;
+      } else if (depletedStage === 3) {
+        verdictEl.className = 'verdict-banner';
+        verdictEl.innerHTML = `<strong>撐到 -30% 時銀彈恰好歸零。</strong> 你能應對這次台股級別的尖銳修正，但若出現極端 -40% 延長賽，則必須依靠強勁的本業收入持續補血。`;
+      } else {
+        verdictEl.className = 'verdict-banner is-safe';
+        verdictEl.innerHTML = `<strong>氣長配置過關：撐過 -30% 修正後仍保有 ${rows[3].cash.toFixed(1)} 萬元現金。</strong> 這樣的餘裕讓你不至於夜不成眠，甚至有機會在極端週五進行 1%–2% 的逆勢測試。`;
+      }
+
+      renderDipChart(stageNames, chartCash, chartPortfolio);
+    }
+
+    function renderDipChart(labels, cashData, equityData) {
+      const canvas = document.getElementById('dipChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colClaret = styles.getPropertyValue('--data-1').trim();
+      const colTeal = styles.getPropertyValue('--data-2').trim();
+      const colInk = styles.getPropertyValue('--on-surface').trim();
+      const colMuted = styles.getPropertyValue('--on-surface-variant').trim();
+      const colGrid = styles.getPropertyValue('--outline-variant').trim();
+      const fontLabel = styles.getPropertyValue('--font-label').trim();
+
+      if (dipChartInstance) {
+        dipChartInstance.data.datasets[0].data = equityData;
+        dipChartInstance.data.datasets[1].data = cashData;
+        dipChartInstance.update('none');
+        return;
+      }
+
+      dipChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['起點 0%', '-10%', '-20%', '-30% (11月級)', '-40%'],
+          datasets: [
+            {
+              label: '預估總資產淨值（萬元）',
+              data: equityData,
+              backgroundColor: colClaret,
+              borderRadius: 0,
+              barPercentage: 0.65
+            },
+            {
+              label: '可動用剩餘現金（萬元）',
+              data: cashData,
+              backgroundColor: colTeal,
+              borderRadius: 0,
+              barPercentage: 0.65
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: colInk,
+                boxWidth: 12,
+                boxHeight: 12,
+                font: { family: fontLabel, size: 14, weight: '700' }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ctx.dataset.label + '：' + ctx.parsed.y + ' 萬元';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: colInk, width: 1 },
+              ticks: {
+                color: colMuted,
+                font: { family: fontLabel, size: 13, weight: '700' }
+              }
+            },
+            y: {
+              beginAtZero: true,
+              border: { display: false },
+              grid: { color: colGrid },
+              ticks: {
+                color: colMuted,
+                font: { family: fontLabel, size: 13 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // ---- 3. Self-Awareness Diagnostic ----
+    const quizAnswers = [null, null, null, null, null];
+
+    function pickQuiz(qIdx, score, btnEl) {
+      quizAnswers[qIdx] = score;
+
+      const siblings = document.querySelectorAll('.quiz-opt[data-q="' + qIdx + '"]');
+      siblings.forEach(function (el) {
+        el.classList.remove('is-picked');
+        el.setAttribute('aria-pressed', 'false');
+      });
+      if (btnEl) { btnEl.classList.add('is-picked'); btnEl.setAttribute('aria-pressed', 'true'); }
+
+      updateDiagnosis();
+    }
+
+    function updateDiagnosis() {
+      const box = document.getElementById('diagnosis-result');
+      if (!box) return;
+
+      const answeredCount = quizAnswers.filter(function (v) { return v !== null; }).length;
+      if (answeredCount < 5) {
+        box.innerHTML = `
+          <span class="section-label">診斷進度 · ${answeredCount} / 5 題</span>
+          <h3 style="margin-top: var(--space-xs);">請繼續完成其餘 ${5 - answeredCount} 題</h3>
+          <p>五題全數作答後，系統將根據你的資金結構與情緒承受度，對照老周的「單一帳本」建議給出具體診斷。</p>
+        `;
+        return;
+      }
+
+      const total = quizAnswers.reduce(function (acc, v) { return acc + v; }, 0);
+      let title = '';
+      let tag = '';
+      let body = '';
+      let action = '';
+
+      if (total >= 12) {
+        tag = `真・佛系氣長型（${total} / 15 分）`;
+        title = `你已接近「跳脫三界」的狀態`;
+        body = `你清楚投資只是獲取市場報酬的手段，使用的也是真正閒錢。面對黃仁勳事件這種無法預測的黑天鵝，你能抽離情緒、不把焦慮發洩在盤面或他人身上，甚至擁有選擇「不看盤」的自由。`;
+        action = `維持強勁本業與現金緩衝；若想精進，可如周岐原一樣，在極端恐慌日僅用 1%–2% 部位測試逆勢決策的心理肌肉。`;
+      } else if (total >= 7) {
+        tag = `緊繃承壓型（${total} / 15 分）`;
+        title = `你高估了自己的風險承受度，帳面波動正侵蝕生活`;
+        body = `你雖然試著用基本面說服自己撐住，但政治角力與突發人設危機仍讓你陷入焦慮，顯示部分部位已觸及生活或情緒底線，距離「食不下嚥」只差一場更急的跌勢。`;
+        action = `趁反彈檢視持股比例：是否誤把「急用金」放進股市？先確保醫療保險與緊急預備金到位，再把部位縮減到「關掉報價軟體也能安睡」的水準。`;
+      } else {
+        tag = `帳本過載高危型（${total} / 15 分）`;
+        title = `停損或違約風險極高：請立刻停止賭博式抄底`;
+        body = `正如節目中提醒：「如果你氣若游絲、怒火中燒，代表現在的方式一點都不適合你。」過度槓桿、借貸或抱持「這次不一樣」的心態追高，會讓你把單一人物的危機變成自己的財務危機。`;
+        action = `立刻檢討槓桿與借款（房貸錢、信貸、正二）；接受「這輩子最珍貴的經驗都在賠錢時學到」，先穩住本業現金流與保險防線，重新建立單一帳本紀律。`;
+      }
+
+      box.innerHTML = `
+        <span class="section-label">${tag}</span>
+        <h3 style="margin-top: var(--space-xs);">${title}</h3>
+        <p>${body}</p>
+        <div style="border-top: var(--rule-column); padding-top: var(--space-sm); margin-top: var(--space-sm);">
+          <div class="fig-label">下一步行動建議</div>
+          <p style="margin-bottom: 0; font-weight: 600;">${action}</p>
+        </div>
+      `;
+    }
+
+    // ---- 4. One-Ledger Framework Switcher ----
+    const LEDGERS = {
+      resilient: [
+        {
+          layer: `第一層 · 極端風險封頂`,
+          title: `醫療與意外保險規劃`,
+          desc: `在談任何股票之前，先用保險的槓桿鎖住「最大可能支出」。就像老周提醒的：極端風險不只有黃仁勳下台，還包括在浴室滑倒導致骨盆裂開——只有醫療風險被轉嫁，投資才不會被迫在低點變現救命。`
+        },
+        {
+          layer: `第二層 · 生存與氣長底氣`,
+          title: `強勁本業收入＋緊急預備金`,
+          desc: `絕對不拿「要還房貸的錢」進場。2018 年以後光靠股債配置已不足以應對波動，充足的現金部位與穩固的本業現金流，才是你在 -30% 恐慌期仍能笑看風雲的關鍵。`
+        },
+        {
+          layer: `第三層 · 手段而非目的`,
+          title: `合乎性格的核心資產／指數部位`,
+          desc: `先誠實承認自己是左側還是右側性格。若不願耗費大量時間研究還被政治黑天鵝突襲，透過大盤指數取得市場報酬只是工具，不該反客為主佔滿你的人生。`
+        },
+        {
+          layer: `第四層 · 逆勢校準區`,
+          title: `僅限 1%–2% 的極端恐慌測試金`,
+          desc: `平常不輕易猜高低點；唯有在證交所罕見急跌、全市場陷入「阿呆谷」恐懼時，動用極小比例閒錢測試自己能否頂住壓力，既能參與歷史，又不傷筋動骨。`
+        }
+      ],
+      fragile: [
+        {
+          layer: `脆弱層 01 · 風險裸奔`,
+          title: `沒有保險防線，只有同一個帳本`,
+          desc: `把所有現金全數壓進市場，忽略突發醫療或家庭變故的支出可能。一旦「福無雙至，禍不單行」同時撞上股災與意外開銷，便只能忍痛認賠殺出。`
+        },
+        {
+          layer: `脆弱層 02 · 槓桿疊加`,
+          title: `四代同堂借款、信貸與正二`,
+          desc: `嫌正常漲幅「賺太慢」，動用房貸資金或高槓桿標的。當台股出現近三成修正、甚至連反一都爆發違約交割時，槓桿會在兩天內徹底清空你的本金。`
+        },
+        {
+          layer: `脆弱層 03 · 情感與人設依賴`,
+          title: `把特定企業領袖當作「護身符」`,
+          desc: `因為市場流傳「這次 AI 不一樣」或對特定人物產生情感投射，忘記自己進場的原始理由。一旦領袖傳出緋聞或政治風向轉變，立刻陷入悲傷五階段而無法應對。`
+        },
+        {
+          layer: `脆弱層 04 · 銀彈錯置`,
+          title: `山頂追陡峭斜率，跌兩次就沒錢`,
+          desc: `過去三年不斷在陡峭上漲段追高，跌下來時自以為是左側交易者「每跌 10% 買一次」，結果還沒跌到 -30% 就彈盡援絕，最後在週五恐慌停損、錯過週一反彈。`
+        }
+      ]
+    };
+
+    function switchLedger(mode) {
+      const resBtn = document.getElementById('ledger-tab-resilient');
+      const fragBtn = document.getElementById('ledger-tab-fragile');
+      const display = document.getElementById('ledger-display');
+
+      if (!resBtn || !fragBtn || !display) return;
+
+      if (mode === 'resilient') {
+        resBtn.className = 'btn-primary';
+        fragBtn.className = 'btn-secondary';
+        resBtn.setAttribute('aria-selected', 'true');
+        fragBtn.setAttribute('aria-selected', 'false');
+      } else {
+        resBtn.className = 'btn-secondary';
+        fragBtn.className = 'btn-primary';
+        resBtn.setAttribute('aria-selected', 'false');
+        fragBtn.setAttribute('aria-selected', 'true');
+      }
+
+      const items = LEDGERS[mode] || LEDGERS.resilient;
+      display.innerHTML = `
+        <div class="ledger-grid">
+          ${items.map(function (it) {
+            return `
+              <div class="ledger-layer">
+                <div class="layer-tag">${it.layer}</div>
+                <h3 style="margin-bottom: var(--space-xs);">${it.title}</h3>
+                <p style="font-size: 0.95rem; margin-bottom: 0;">${it.desc}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // ---- 5. Scroll Reveal Observer ----
+    function initReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const obs = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      els.forEach(function (el) {
+        obs.observe(el);
+      });
+    }
+
+    // ---- Init on load ----
+    function initNavHighlight() {
+      const links = document.querySelectorAll('.masthead-nav a');
+      links.forEach(function (link) {
+        link.addEventListener('click', function () {
+          links.forEach(function (l) { l.classList.remove('is-current'); });
+          link.classList.add('is-current');
+        });
+      });
+    }
+
+
+    function initAccessibleControls() {
+      const panelIds = ['timeline-stage-view', 'ledger-display'];
+      document.querySelectorAll('[role="tablist"]').forEach(function (list, index) {
+        const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+        const panel = document.getElementById(panelIds[index]);
+        panel.setAttribute('role', 'tabpanel');
+        panel.tabIndex = 0;
+        function syncTabs() {
+          tabs.forEach(function (tab) {
+            const selected = tab.getAttribute('aria-selected') === 'true';
+            tab.tabIndex = selected ? 0 : -1;
+            tab.setAttribute('aria-controls', panel.id);
+            if (selected) panel.setAttribute('aria-labelledby', tab.id);
+          });
+        }
+        list.addEventListener('click', syncTabs);
+        list.addEventListener('keydown', function (event) {
+          const current = tabs.indexOf(document.activeElement);
+          if (current < 0) return;
+          let next = current;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current + tabs.length - 1) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          tabs[next].focus();
+          tabs[next].click();
+        });
+        syncTabs();
+      });
+      document.querySelectorAll('.quiz-item').forEach(function (item, index) {
+        const question = item.querySelector('.quiz-q');
+        question.id = 'quiz-question-' + index;
+        const options = item.querySelector('.quiz-options');
+        options.setAttribute('role', 'group');
+        options.setAttribute('aria-labelledby', question.id);
+      });
+      document.querySelectorAll('.quiz-opt').forEach(function (button) { button.setAttribute('aria-pressed', 'false'); });
+      updateDiagnosis();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      selectStage(0);
+      applyDipPreset('typical');
+      switchLedger('resilient');
+      initReveals();
+      initNavHighlight();
+      initAccessibleControls();
+    });
+  </script>
+</body>
+</html>
